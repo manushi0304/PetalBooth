@@ -176,7 +176,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .color-swatch.active{border-color:var(--deep-rose);transform:scale(1.15);box-shadow:0 0 0 3px rgba(196,104,122,.2);}
 .quip-text{font-family:'Dancing Script',cursive;font-size:.9rem;color:var(--latte);text-align:center;line-height:1.5;}
 .mobile-tip{font-family:'Cormorant Garamond',serif;font-size:.78rem;font-style:italic;color:var(--latte);text-align:center;line-height:1.5;}
-@media(max-width:680px){.result-layout{flex-direction:column;align-items:center;}.result-ctrl-col{width:100%;}.tab-pane{max-height:340px;}}
+@media(max-width:680px){.result-layout{flex-direction:column;align-items:center;}.result-ctrl-col{width:100%;}.tab-pane{max-height:480px;padding-bottom:2rem;}}
 
 /* ── DRAG DROP STICKER CANVAS ── */
 .strip-display-wrap{position:relative;display:inline-block;}
@@ -391,12 +391,19 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
 .cut-btn.active .cut-label{color:var(--deep-rose);font-weight:600;}
 
 @media(max-width:600px){
+  .screen{padding:1.5rem 0.5rem;}
+  .serif-title{font-size:2.2rem;}
+  .script-sub{font-size:1.1rem;}
+  .btn-primary, .btn-secondary{width:100%; justify-content:center; padding:0.75rem 1rem;}
   .booth-body{flex-direction:column;align-items:center;}
   .cam-container{max-width:100%;width:100%;}
-  .strip-preview{flex-direction:row;width:100%;justify-content:center;}
+  .strip-preview{flex-direction:row;width:100%;justify-content:center;flex-wrap:wrap;}
   .strip-slot{width:22%;aspect-ratio:3/4;}
   .result-body{flex-direction:column;align-items:center;}
   .ctrl-panel{width:100%;}
+  .landing-strip-preview{transform:scale(0.85);margin:0;}
+  .tab-btn{font-size:0.7rem;padding:0.6rem 0.15rem;}
+  .perm-choice-card{width:100%;max-width:320px;}
 }
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
 .fade-in{animation:fadeUp .5s ease both;}
@@ -528,7 +535,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
       <div class="cut-card-desc">1:1 square crop</div>
     </div>
   </div>
-  <div style="display:flex;gap:.75rem;margin-top:.5rem;" class="fade-in d3">
+  <div style="display:flex;gap:.75rem;margin-top:.5rem;flex-wrap:wrap;justify-content:center;width:100%;max-width:320px;" class="fade-in d3">
     <button class="btn-secondary" id="btn-cut-back">← back</button>
     <button class="btn-primary" id="btn-cut-next">looks good — next 💕</button>
   </div>
@@ -629,7 +636,7 @@ body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellips
         </div>
         <canvas id="sticker-drag-canvas" title="drag stickers onto the strip"></canvas>
       </div><!-- end strip-display-wrap -->
-      <div class="result-actions">
+      <div class="result-actions" style="margin-top:0.5rem;width:100%;max-width:320px;">
         <button class="btn-primary" id="btn-download">💾 save strip</button>
         <button class="btn-secondary" id="btn-retake">🔄 retake</button>
       </div>
@@ -2381,7 +2388,7 @@ function buildStrip(){
     def.draw(ctx,0,0,w,h,photoH,gap,pad);
     drawStickers();
     ctx.restore();
-    const pw=Math.min(168,window.innerWidth*.38);
+    const pw = window.innerWidth <= 680 ? Math.min(240, window.innerWidth * 0.55) : Math.min(168, window.innerWidth * 0.38);
     cv.style.width=pw+'px'; cv.style.height='auto';
     drawBottomText();
   });
